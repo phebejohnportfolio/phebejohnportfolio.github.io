@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phebe John | Social Media Manager & LinkedIn Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3ED;
+    --warm-white: #FDFAF6;
+    --ink: #1C1713;
+    --brown: #6B4E35;
+    --gold: #C9923A;
+    --gold-light: #E8C07A;
+    --terracotta: #C4603A;
+    --sage: #7A9B7C;
+    --muted: #9A8F85;
+    --border: #E2D9CF;
+    --card-bg: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247, 243, 237, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--gold); color: var(--ink) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.55s forwards;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--brown);
+    max-width: 460px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.85s forwards;
+  }
+
+  .stat-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold); color: var(--ink); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--ink) 0%, #3D2B1F 60%, var(--brown) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,146,58,0.25) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-visual-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.06);
+    text-align: center;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    position: absolute;
+  }
+
+  .hero-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 2.5rem;
+    width: 340px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .hero-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-card-achievement {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-card-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  .hero-card-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 1.5rem 0;
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.8rem;
+    font-weight: 400;
+  }
+
+  .tag-1 { top: 15%; right: 8%; animation: float 4s ease-in-out infinite; }
+  .tag-2 { bottom: 20%; left: 5%; animation: float 4s ease-in-out 1s infinite; }
+  .tag-3 { top: 55%; right: 5%; animation: float 4s ease-in-out 2s infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--ink);
+    padding: 1rem 0;
+    overflow: hidden;
+    border-top: 3px solid var(--gold);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .marquee-item span {
+    color: var(--gold);
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 3rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-highlight {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .about-highlight p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .about-details { display: flex; flex-direction: column; gap: 2rem; }
+
+  .detail-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .detail-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+  }
+
+  .detail-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-card-value {
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); }
+
+  .experience-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+
+  .exp-meta { padding-top: 0.3rem; }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-content {}
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--brown);
+    line-height: 1.7;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+    top: 0.1rem;
+  }
+
+  .exp-achievement {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.7rem;
+    margin-top: 1rem;
+  }
+
+  /* ── RESULTS ── */
+  #results {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  #results .section-title { color: var(--cream); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .result-card {
+    background: var(--ink);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .result-card:hover { background: #2A1F18; }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .result-card:hover::before { transform: scaleX(1); }
+
+  .result-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    max-width: 160px;
+    margin: 0 auto;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--warm-white); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .skill-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    background: var(--border);
+    color: var(--muted);
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--cream); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portfolio-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+  .portfolio-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-thumb-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.15);
+    position: absolute;
+  }
+
+  .portfolio-platform {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+    background: rgba(0,0,0,0.3);
+    padding: 0.3rem 0.8rem;
+  }
+
+  .portfolio-info { padding: 1.5rem; }
+
+  .portfolio-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .portfolio-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .portfolio-result {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--terracotta);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    text-align: center;
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'Hire';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.02);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  #contact .section-label { color: var(--gold-light); }
+
+  #contact .section-title {
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.7rem 1.5rem;
+    transition: all 0.25s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F0D0B;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .hero-right { height: 300px; }
+    .hero-stats { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .results-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Phebe <span>John</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Social Media Manager & LinkedIn Strategist</p>
+    <h1 class="hero-name">John<br><em>Phebe</em><br>Ifeoluwa</h1>
+    <p class="hero-title">Crafting Stories. Building Brands. Driving Digital Growth.</p>
+    <p class="hero-desc">I help businesses and professionals grow their presence online — through intentional content, smart LinkedIn strategy, and storytelling that actually converts.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">2K+</span>
+        <span class="stat-label">LinkedIn impressions<br>in 7 days</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">440%</span>
+        <span class="stat-label">Engagement rate<br>increase</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">10+</span>
+        <span class="stat-label">Profiles<br>optimised</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="https://drive.google.com/drive/folders/1ps8ChSe-VpGxu093EeJyL9bAuFZ-Fgqi" target="_blank" class="btn-outline">View Portfolio</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-text">Growth</div>
+      <div class="hero-card">
+        <p class="hero-card-label">Latest Achievement</p>
+        <p class="hero-card-achievement">92 to 2,000+ LinkedIn impressions in one week</p>
+        <p class="hero-card-sub">For a UK-based professional through strategic profile optimisation and content repositioning.</p>
+        <div class="hero-card-divider"></div>
+        <p class="hero-card-label">Ireland Opportunity Win</p>
+        <p class="hero-card-sub" style="color:rgba(255,255,255,0.45)">A client landed an international opportunity in Ireland — just from LinkedIn profile optimisation. No applications sent.</p>
+      </div>
+      <div class="floating-tag tag-1">Nigeria · Remote · UK</div>
+      <div class="floating-tag tag-2">LinkedIn Strategist</div>
+      <div class="floating-tag tag-3">Content + Growth</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Social Media Strategy <span>◆</span></div>
+    <div class="marquee-item">LinkedIn Optimisation <span>◆</span></div>
+    <div class="marquee-item">Content Creation <span>◆</span></div>
+    <div class="marquee-item">Lead Generation <span>◆</span></div>
+    <div class="marquee-item">Copywriting <span>◆</span></div>
+    <div class="marquee-item">Community Management <span>◆</span></div>
+    <div class="marquee-item">Brand Strategy <span>◆</span></div>
+    <div class="marquee-item">Investor Outreach <span>◆</span></div>
+    <div class="marquee-item">Social Media Strategy <span>◆</span></div>
+    <div class="marquee-item">LinkedIn Optimisation <span>◆</span></div>
+    <div class="marquee-item">Content Creation <span>◆</span></div>
+    <div class="marquee-item">Lead Generation <span>◆</span></div>
+    <div class="marquee-item">Copywriting <span>◆</span></div>
+    <div class="marquee-item">Community Management <span>◆</span></div>
+    <div class="marquee-item">Brand Strategy <span>◆</span></div>
+    <div class="marquee-item">Investor Outreach <span>◆</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">I turn <em>visibility</em> into opportunity</h2>
+    <p>I'm a Nigerian Social Media Manager and LinkedIn Strategist with a track record of growing brands organically, generating leads, and helping professionals position themselves for real career and business results.</p>
+    <div class="about-highlight">
+      <p>"One of my clients landed an opportunity in Ireland — just from optimising his LinkedIn profile. No applications. No cold emails. Just positioning done right."</p>
+    </div>
+    <p>I've worked across EdTech, architecture, travel, faith communities, and prediction platforms — both locally in Nigeria and remotely with teams in the UK and Canada. I understand how to tailor a message for the right audience on the right platform.</p>
+    <p>I also create and sell my own digital products, including a LinkedIn course for Nigerian beginners: <strong>LinkedIn for Beginners: Stop Guessing, Start Growing.</strong></p>
+  </div>
+  <div class="about-details">
+    <div class="detail-card">
+      <p class="detail-card-label">Location</p>
+      <p class="detail-card-value">Nigeria — Open to Remote & International Roles</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Remote Experience</p>
+      <p class="detail-card-value">Nigeria · United Kingdom · Canada</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Languages</p>
+      <p class="detail-card-value">English (Fluent) · Yoruba (Native)</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Availability</p>
+      <p class="detail-card-value">Open to Full-Time, Contract & Freelance</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Email</p>
+      <p class="detail-card-value">johnmerci2019@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work History</p>
+  <h2 class="section-title">Where I've <em>made an impact</em></h2>
+  <div class="experience-grid">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Jan 2026 — Apr 2026</p>
+        <p class="exp-company">VPB Mechanic Consults</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Social Media Manager</p>
+        <ul class="exp-bullets">
+          <li>Grew Instagram from 32 to 60+ followers organically in 3 months, zero paid promotion</li>
+          <li>Accumulated nearly 1,000 content views in 3 months through platform-optimised posting</li>
+          <li>Built and structured the highlights page: services, projects, key information</li>
+          <li>Generated 1 inbound lead through social media activity during the contract</li>
+          <li>Led full content pipeline: planning, copywriting, visual design, and video editing</li>
+        </ul>
+        <span class="exp-achievement">1 Inbound Lead · 1,000 Organic Views</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Oct 2025 — Present</p>
+        <p class="exp-company">Independent Clients</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">LinkedIn Growth Strategist</p>
+        <ul class="exp-bullets">
+          <li>Optimised 10+ LinkedIn profiles for Nigerian and UK-based professionals</li>
+          <li>Grew one client's impressions from 92 to 2,000+ in a single week</li>
+          <li>Client landed an opportunity in Ireland through profile optimisation alone — no applications sent</li>
+          <li>Generated inbound leads for a client within 3 months via keyword-focused positioning</li>
+        </ul>
+        <span class="exp-achievement">92 to 2,000+ Impressions · Ireland Opportunity Win</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Feb 2026 — Apr 2026</p>
+        <p class="exp-company">Navrademy (EdTech)</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Social Media Manager</p>
+        <ul class="exp-bullets">
+          <li>Managed Instagram, TikTok, and LinkedIn for a digital skills EdTech brand</li>
+          <li>Grew Instagram 22 to 50+, TikTok 12 to 20+, LinkedIn 10 to 26+, all organically</li>
+          <li>Achieved 6,000+ reach from under 100, with a 440% engagement rate increase</li>
+          <li>Generated 2 inbound leads through content and community engagement</li>
+        </ul>
+        <span class="exp-achievement">6,000+ Reach · 440% Engagement · 2 Inbound Leads</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Aug 2025 — Oct 2025</p>
+        <p class="exp-company">Klairvo</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Digital Marketing Assistant</p>
+        <ul class="exp-bullets">
+          <li>Created Klairvo's social media pages from scratch, establishing full digital presence</li>
+          <li>Conducted investor research and outreach to 10,000+ potential investors via Apollo.io and Zoho Mail</li>
+          <li>Developed the company's pitch deck and brand strategy for investor acquisition</li>
+          <li>Produced daily prediction content and managed brand messaging across platforms</li>
+        </ul>
+        <span class="exp-achievement">10,000+ Investor Outreach Contacts</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Aug 2025 — Sep 2025</p>
+        <p class="exp-company">Sportigo Travels</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Social Media Consultant</p>
+        <ul class="exp-bullets">
+          <li>Revamped brand messaging and Instagram bio for clarity and audience relevance</li>
+          <li>Designed launch strategy for Instagram and LinkedIn visibility</li>
+          <li>Built lead generation workflows using Apollo.io and email marketing</li>
+          <li>Launched newsletter strategy to convert engagement into long-term customer interest</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">2024 — Jan 2026</p>
+        <p class="exp-company">Xceptional Virtuous Women</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Content Writer & Graphic Designer</p>
+        <ul class="exp-bullets">
+          <li>Wrote 3 to 5 weekly posts for a niche Christian women's community audience</li>
+          <li>Designed all branded graphics for Instagram and Facebook independently</li>
+          <li>Managed the full content and design pipeline solo for over a year</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Sep 2023 — Jan 2024</p>
+        <p class="exp-company">eAgrotect · Canada (Remote)</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Digital Marketing Assistant</p>
+        <ul class="exp-bullets">
+          <li>Wrote blog content and social captions for agricultural innovation projects for international audiences</li>
+          <li>Proposed brand voice updates that improved clarity and professionalism</li>
+          <li>Coordinated document edits, email templates, and visual content across remote teams</li>
+        </ul>
+        <span class="exp-achievement">Remote · Canada</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <p class="section-label">Proof of Work</p>
+  <h2 class="section-title" style="margin-bottom:3rem;">The numbers <em>speak</em></h2>
+  <div class="results-grid">
+    <div class="result-card">
+      <p class="result-number">2,000+</p>
+      <p class="result-label">LinkedIn impressions in one week (from 92)</p>
+    </div>
+    <div class="result-card">
+      <p class="result-number">440%</p>
+      <p class="result-label">Engagement rate increase — organic only</p>
+    </div>
+    <div class="result-card">
+      <p class="result-number">6,000+</p>
+      <p class="result-label">Organic reach from under 100 (Navrademy)</p>
+    </div>
+    <div class="result-card">
+      <p class="result-number">10+</p>
+      <p class="result-label">LinkedIn profiles optimised for Nigerian & UK professionals</p>
+    </div>
+    <div class="result-card">
+      <p class="result-number">10K+</p>
+      <p class="result-label">Investor outreach contacts generated (Klairvo)</p>
+    </div>
+    <div class="result-card">
+      <p class="result-number">1</p>
+      <p class="result-label">Client landed in Ireland through LinkedIn alone — zero applications</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Bring</p>
+  <h2 class="section-title">Skills & <em>Expertise</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <p class="skill-name">Social Media Strategy</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Content Calendars</span>
+        <span class="skill-tag">Platform Posting</span>
+        <span class="skill-tag">Hashtag Strategy</span>
+        <span class="skill-tag">Community Mgmt</span>
+        <span class="skill-tag">Daily Engagement</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✍🏽</div>
+      <p class="skill-name">Copywriting & Content</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Scroll-stopping Hooks</span>
+        <span class="skill-tag">Story-based Writing</span>
+        <span class="skill-tag">Thought Leadership</span>
+        <span class="skill-tag">Caption Writing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💼</div>
+      <p class="skill-name">LinkedIn Specialisation</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Profile Rewrites</span>
+        <span class="skill-tag">Keyword Positioning</span>
+        <span class="skill-tag">About Section</span>
+        <span class="skill-tag">Visibility Boosting</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <p class="skill-name">Analytics & Reporting</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Performance Tracking</span>
+        <span class="skill-tag">Engagement Rate</span>
+        <span class="skill-tag">Reach & Impressions</span>
+        <span class="skill-tag">Growth Metrics</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <p class="skill-name">Lead Generation</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Apollo.io</span>
+        <span class="skill-tag">Zoho Mail</span>
+        <span class="skill-tag">Cold Email</span>
+        <span class="skill-tag">DM Outreach</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠</div>
+      <p class="skill-name">Tools & Platforms</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Metricool</span>
+        <span class="skill-tag">Buffer</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">CapCut</span>
+        <span class="skill-tag">Notion</span>
+        <span class="skill-tag">Google Workspace</span>
+        <span class="skill-tag">Meta Business Suite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Brands I've <em>grown</em></h2>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="background: linear-gradient(135deg, #1C2B4A, #2E4A7A);">
+        <div class="portfolio-thumb-text">VPB</div>
+        <span class="portfolio-platform">Instagram · TikTok · Facebook</span>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-brand">VPB Mechanic Consults</p>
+        <p class="portfolio-desc">Architectural firm. Built content calendar, managed all platforms, structured highlights page, and drove organic growth from 32 followers.</p>
+        <p class="portfolio-result">32 to 60+ followers · ~1,000 views · 1 inbound lead</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="background: linear-gradient(135deg, #2A4A2A, #4A7A4A);">
+        <div class="portfolio-thumb-text">NVR</div>
+        <span class="portfolio-platform">Instagram · TikTok · LinkedIn</span>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-brand">Navrademy (EdTech)</p>
+        <p class="portfolio-desc">Digital skills platform. Managed three platforms simultaneously, driving 6,000+ organic reach and generating inbound enquiries.</p>
+        <p class="portfolio-result">6,000+ reach · 440% engagement · 2 inbound leads</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="background: linear-gradient(135deg, #3D2B1F, #6B4E35);">
+        <div class="portfolio-thumb-text">KLV</div>
+        <span class="portfolio-platform">Apollo.io · Zoho · Social</span>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-brand">Klairvo (Prediction Platform)</p>
+        <p class="portfolio-desc">Built social media presence from scratch, created pitch deck, and ran investor outreach campaign targeting 10,000+ contacts.</p>
+        <p class="portfolio-result">10,000+ investor outreach contacts generated</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="background: linear-gradient(135deg, #1A1A3E, #2A2A6E);">
+        <div class="portfolio-thumb-text">LI</div>
+        <span class="portfolio-platform">LinkedIn Optimisation</span>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-brand">Independent LinkedIn Clients</p>
+        <p class="portfolio-desc">Optimised 10+ profiles for Nigerian and UK professionals. One client scaled from 92 to 2,000+ impressions in a week. Another landed in Ireland.</p>
+        <p class="portfolio-result">92 to 2,000+ impressions · Ireland opportunity win</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="background: linear-gradient(135deg, #4A1A2A, #8A3A4A);">
+        <div class="portfolio-thumb-text">XVW</div>
+        <span class="portfolio-platform">Instagram · Facebook</span>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-brand">Xceptional Virtuous Women</p>
+        <p class="portfolio-desc">Managed full content and design pipeline for a niche Christian women's community for over a year — 3 to 5 posts weekly.</p>
+        <p class="portfolio-result">2024 to January 2026 · Solo content + design pipeline</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="background: linear-gradient(135deg, #1A3A2A, #2A6A4A);">
+        <div class="portfolio-thumb-text">eAG</div>
+        <span class="portfolio-platform">Remote · Canada</span>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-brand">eAgrotect (Canada)</p>
+        <p class="portfolio-desc">Remote internship writing blog content and social captions for agricultural innovation. International brand voice consulting.</p>
+        <p class="portfolio-result">Remote international experience · Brand voice overhaul</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:3rem;">
+    <a href="https://drive.google.com/drive/folders/1ps8ChSe-VpGxu093EeJyL9bAuFZ-Fgqi" target="_blank" class="btn-primary">View Full Portfolio on Google Drive</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Ready to <em>grow together?</em></h2>
+  <p class="contact-sub">Whether you need a Social Media Manager, LinkedIn Strategist, or a content partner who delivers results — let's talk.</p>
+  <div class="contact-links">
+    <a href="mailto:johnmerci2019@gmail.com" class="contact-link">✉ johnmerci2019@gmail.com</a>
+    <a href="tel:+2348136906166" class="contact-link">📞 08136906166</a>
+    <a href="https://www.linkedin.com/in/phebe-john" target="_blank" class="contact-link">💼 LinkedIn: Phebe John</a>
+    <a href="https://drive.google.com/drive/folders/1ps8ChSe-VpGxu093EeJyL9bAuFZ-Fgqi" target="_blank" class="contact-link">🗂 Portfolio Drive</a>
+  </div>
+  <a href="mailto:johnmerci2019@gmail.com" class="btn-primary" style="font-size:0.9rem; padding:1rem 2.5rem;">Send Me a Message</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Phebe John · Social Media Manager</div>
+  <div class="footer-copy">Nigeria · Open to Remote · © 2026</div>
+</footer>
+
+<script>
+  // Scroll reveal for experience items
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+    observer.observe(el);
+  });
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === `#${current}`) {
+        link.style.color = 'var(--gold)';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
